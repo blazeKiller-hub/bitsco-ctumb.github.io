@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIT Student Council — Bachelor of Industrial Technology</title>
+  <meta name="description" content="The official student council of the Bachelor of Industrial Technology (BIT) program — Automotive, Computer, Welding &amp; Fabrication, Electrical and Drafting." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration: White, Black, Grey and Orange palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            pure: '#FFFFFF',
+            surface: '#f4f4f6',
+            ink: '#222222',
+            accent: '#e95d2a',
+            muted: 'rgba(34, 34, 34, 0.72)',
+            subtle: 'rgba(34, 34, 34, 0.55)',
+          },
+          borderRadius: {
+            'card': '28px',
+            'widget': '32px',
+          },
+          boxShadow: {
+            'editorial': '0 24px 60px -15px rgba(34, 34, 34, 0.06)',
+            'card-active': '0 28px 64px -16px rgba(34, 34, 34, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+<body class="bg-pure text-ink selection:bg-accent selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header id="top-nav" class="sticky top-0 z-40 w-full bg-surface/90 backdrop-blur-md border-b border-hairline transition-colors duration-300">
+    <div class="top-nav-inner max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 min-h-20 py-2 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <a href="#hero" class="site-brand flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0 whitespace-nowrap">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <img src="../logs/NEW%20LOGO%20BITSCO.png" alt="BIT Student Council logo" class="w-full h-full object-contain" />
+        </div>
+        <div class="site-brand-copy leading-tight">
+          <span class="site-brand-title block font-display font-extrabold text-[12.5px] sm:text-[15px] tracking-[0.04em] sm:tracking-[0.06em] uppercase text-ink whitespace-nowrap">
+            BIT STUDENT COUNCIL
+          </span>
+          <span class="hidden sm:block text-[10px] font-semibold tracking-[0.08em] uppercase text-subtle whitespace-nowrap">
+            Bachelor of Industrial Technology
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <nav aria-label="Primary Navigation" class="primary-navigation hidden xl:flex shrink-0 items-center gap-4 xl:gap-6 whitespace-nowrap">
+        <a href="#who-we-are" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">ABOUT</a>
+        <a href="#leadership" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">LEADERSHIP</a>
+        <a href="#departments" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">DEPARTMENTS</a>
+        <a href="#merch" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">MERCH</a>
+        <a href="#updates-section" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">NEWS &amp; EVENTS</a>
+        <a href="#take-action" class="text-[12px] font-semibold tracking-[0.08em] uppercase text-ink/80 hover:text-ink transition-colors py-2">GET INVOLVED</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="nav-controls flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          data-theme-toggle
+          onclick="toggleTheme()"
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode"
+          aria-pressed="false"
+          class="flex w-11 h-11 sm:w-10 sm:h-10 shrink-0 rounded-full border border-hairline bg-pure text-ink items-center justify-center hover:bg-accent hover:border-accent transition-colors cursor-pointer"
+        >
+          <svg data-theme-light width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" />
+          </svg>
+          <svg data-theme-dark class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openContact()"
+          aria-label="Contact the Council Office"
+          class="hidden w-10 h-10 rounded-full border border-hairline bg-pure/80 hover:bg-accent hover:text-ink hover:border-accent text-ink items-center justify-center transition-all duration-200 cursor-pointer"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openJoin()"
+          class="hidden h-10 px-4 sm:px-6 rounded-full border border-accent bg-accent hover:bg-accent/90 hover:border-accent text-ink text-[12px] font-bold tracking-[0.08em] uppercase items-center justify-center transition-all duration-200 cursor-pointer"
+        >
+          JOIN
+        </button>
+
+        <a
+          href="https://admission.ctu.edu.ph/application-form"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Enroll now (opens CTU admission form in a new tab)"
+          class="enroll-cta enroll-cta-header"
+        >
+          <span>ENROLL NOW</span>
+          <span class="enroll-cta-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Open Navigation Menu"
+          aria-expanded="false"
+          class="xl:hidden w-11 h-11 sm:w-10 sm:h-10 shrink-0 rounded-full border border-hairline bg-pure text-ink flex items-center justify-center hover:bg-accent hover:border-accent transition-colors"
+        >
+          <svg id="menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-pure border-b border-hairline px-6 py-5 space-y-3">
+      <a href="#who-we-are" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">ABOUT</a>
+      <a href="#leadership" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">LEADERSHIP</a>
+      <a href="#departments" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">DEPARTMENTS</a>
+      <a href="#merch" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">MERCH</a>
+      <a href="#updates-section" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">NEWS &amp; EVENTS</a>
+      <a href="#take-action" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-ink">GET INVOLVED</a>
+      <a href="#voice" class="mobile-nav-link block py-2.5 text-xs font-bold tracking-[0.08em] uppercase text-muted">STUDENT VOICE</a>
+      <button type="button" onclick="openContact()" class="mobile-nav-link block w-full py-2.5 text-left text-xs font-bold tracking-[0.08em] uppercase text-ink">CONTACT</button>
+      <button type="button" onclick="openJoin()" class="mobile-nav-link block w-full py-2.5 text-left text-xs font-bold tracking-[0.08em] uppercase text-ink">JOIN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO                                                               -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative bg-surface overflow-hidden pt-12 sm:pt-16 lg:pt-20 pb-0">
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+        <div class="hero-orbit-outer rounded-full border border-ink/[0.045]"></div>
+        <div class="hero-orbit-inner absolute rounded-full border border-ink/[0.035]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure border border-hairline text-[11px] sm:text-[12px] font-semibold tracking-[0.08em] uppercase text-ink">
+          Bachelor of Industrial Technology
+        </span>
+
+        <h1 class="hero-heading mt-6 font-display font-extrabold text-ink tracking-[-0.035em] leading-[1.03] select-none">
+          <span class="hero-title-line inline-flex flex-wrap items-center justify-center">
+            <span>Build</span>
+            <span class="hero-photo-pill inline-block rounded-full overflow-hidden border border-hairline shadow-sm align-middle bg-pure">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=85"
+                alt="BIT students collaborating together"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x300/f4f4f6/222222?text=BIT+Council';"
+                class="w-full h-full object-cover mono-photo"
+              />
+            </span>
+            <span>Lead</span>
+          </span>
+          <span class="block mt-1 sm:mt-2">Student Council</span>
+        </h1>
+
+        <p class="mt-7 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-muted">
+          The voice of BIT students across Automotive, Computer, Welding &amp; Fabrication, Electrical and Drafting.
+        </p>
+
+        <div class="mt-9 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onclick="openJoin()"
+            class="h-14 px-9 sm:px-11 rounded-full bg-accent text-ink text-[13px] font-bold tracking-[0.08em] uppercase inline-flex items-center justify-center hover:bg-accent/90 hover:-translate-y-0.5 transition-all duration-200 shadow-sm cursor-pointer"
+          >
+            JOIN THE COUNCIL
+          </button>
+
+          <a
+            href="#voice"
+            class="group inline-flex items-center gap-3 text-[13px] font-bold tracking-[0.08em] uppercase text-ink py-2 px-2"
+          >
+            <span>SEND A CONCERN</span>
+            <span class="circle-arrow-btn w-11 h-11 rounded-full border border-hairline bg-pure group-hover:bg-accent group-hover:text-ink group-hover:border-accent flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom bar: department strip -->
+      <div class="relative z-10 mt-14 sm:mt-20 border-t border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-7 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <a
+            href="#departments"
+            class="group inline-flex items-center gap-3 text-[12px] font-bold tracking-[0.08em] uppercase text-ink hover:opacity-75 transition-opacity"
+          >
+            <span class="w-8 h-8 rounded-lg border border-hairline bg-pure flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e95d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+            </span>
+            <span>OUR DEPARTMENTS</span>
+          </a>
+
+          <!-- Filled by JS from the departments list -->
+          <div id="hero-dept-strip" class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-10 text-ink/85"></div>
+
+          <a
+            href="#who-we-are"
+            class="hero-scroll-link group inline-flex items-center gap-3 text-[12px] font-bold tracking-[0.08em] uppercase text-ink"
+          >
+            <span>SCROLL DOWN</span>
+            <span class="circle-arrow-btn w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ABOUT / 3 FEATURE CARDS                                            -->
+    <!-- ===================================================================== -->
+    <section id="who-we-are" class="bg-pure py-20 sm:py-28 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-surface text-ink text-[12px] font-semibold tracking-[0.02em]">
+            About The Council
+          </span>
+          <h2 class="mt-5 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.12] tracking-[-0.025em]">
+            Representing Every BIT Student, In Every Workshop
+          </h2>
+
+          <div class="mt-7 flex justify-center">
+            <button
+              type="button"
+              onclick="openModal('mission-modal')"
+              class="group inline-flex items-center gap-3 text-[12px] font-bold tracking-[0.08em] uppercase text-ink py-1.5 cursor-pointer"
+            >
+              <span>LEARN MORE</span>
+              <span class="circle-arrow-btn w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          <!-- Card 1: Departments -->
+          <div
+            onclick="scrollToElement('#departments')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')scrollToElement('#departments')"
+            class="reveal group rounded-[28px] border border-hairline bg-pure hover:bg-surface p-7 sm:p-9 flex flex-col justify-between min-h-[340px] transition-all duration-300 cursor-pointer"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-surface group-hover:bg-pure border border-hairline flex items-center justify-center text-ink transition-colors duration-300">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </div>
+              <h3 class="mt-7 font-display font-bold text-xl sm:text-2xl text-ink tracking-[-0.015em]">Explore Departments</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Automotive, Computer, Welding &amp; Fabrication, Electrical and Drafting &mdash; see what each department does and how to get involved.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 flex-wrap text-[12.5px] font-semibold text-ink">
+                <span>#Automotive</span>
+                <span>#Computer</span>
+                <span>#WAF</span>
+              </div>
+              <span class="circle-arrow-btn w-11 h-11 rounded-full border border-hairline bg-pure text-ink group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 2: Student Voice -->
+          <div
+            onclick="scrollToElement('#voice')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')scrollToElement('#voice')"
+            class="reveal group rounded-[28px] border border-hairline bg-pure hover:bg-surface p-7 sm:p-9 flex flex-col justify-between min-h-[340px] transition-all duration-300 cursor-pointer"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-surface group-hover:bg-pure border border-hairline flex items-center justify-center text-ink transition-colors duration-300">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 11 18-5v12L3 14v-3z" />
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                </svg>
+              </div>
+              <h3 class="mt-7 font-display font-bold text-xl sm:text-2xl text-ink tracking-[-0.015em]">Student Voice</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Have a concern, suggestion or event idea? Send it straight to the council and we&rsquo;ll bring it to the right people.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 text-[12.5px] font-semibold text-ink">
+                <span>#Concerns</span>
+                <span>#Ideas</span>
+              </div>
+              <span class="circle-arrow-btn w-11 h-11 rounded-full border border-hairline bg-pure text-ink group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 3: Join -->
+          <div
+            onclick="openJoin()"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter')openJoin()"
+            class="reveal group rounded-[28px] border border-hairline bg-pure hover:bg-surface p-7 sm:p-9 flex flex-col justify-between min-h-[340px] transition-all duration-300 cursor-pointer"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-surface group-hover:bg-pure border border-hairline flex items-center justify-center text-ink transition-colors duration-300">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="mt-7 font-display font-bold text-xl sm:text-2xl text-ink tracking-[-0.015em]">Join The Council</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Become a department representative, join an event committee, or volunteer for council programs and activities.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Council member 1" onerror="this.onerror=null;this.src='https://placehold.co/80x80/f4f4f6/222222?text=1';" class="w-8 h-8 rounded-full object-cover border-2 border-pure mono-photo" />
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Council member 2" onerror="this.onerror=null;this.src='https://placehold.co/80x80/f4f4f6/222222?text=2';" class="w-8 h-8 rounded-full object-cover border-2 border-pure mono-photo" />
+                  <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=120&q=80" alt="Council member 3" onerror="this.onerror=null;this.src='https://placehold.co/80x80/f4f4f6/222222?text=3';" class="w-8 h-8 rounded-full object-cover border-2 border-pure mono-photo" />
+                </div>
+                <span class="text-[12.5px] font-semibold text-ink">Be Part Of It</span>
+              </div>
+              <span class="circle-arrow-btn w-11 h-11 rounded-full border border-hairline bg-pure text-ink group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MEET THE ADVISERS                                                    -->
+    <!-- ===================================================================== -->
+    <section id="advisers" class="leadership-section adviser-section py-20 sm:py-28" aria-labelledby="advisers-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center">
+          <h2 id="advisers-title" class="leadership-heading">Meet the Advisers</h2>
+          <div class="leadership-heading-rule" aria-hidden="true"></div>
+        </div>
+
+        <div id="advisers-panel" class="officer-carousel-panel adviser-panel advisers-panel" aria-label="BITSCO faculty advisers"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MEET THE OFFICERS                                                    -->
+    <!-- ===================================================================== -->
+    <section id="leadership" class="leadership-section py-20 sm:py-28" aria-labelledby="leadership-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center">
+          <h2 id="leadership-title" class="leadership-heading">Meet the Officers</h2>
+          <div class="leadership-heading-rule" aria-hidden="true"></div>
+        </div>
+
+        <div
+          id="officer-carousel"
+          class="officer-carousel-panel"
+          tabindex="0"
+          aria-label="BITSCO officers. Use the left and right arrow keys to navigate."
+        >
+          <div class="officer-carousel-stage">
+            <article id="officer-card" class="officer-card" aria-live="polite" aria-atomic="true"></article>
+          </div>
+          <button type="button" id="officer-prev" class="officer-carousel-arrow" aria-label="Previous officer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" id="officer-next" class="officer-carousel-arrow" aria-label="Next officer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <p id="officer-counter" class="officer-counter" aria-label="Officer 1 of 27">1 / 27</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIVERSITY VISION, MISSION, & GOALS                                  -->
+    <!-- ===================================================================== -->
+    <section id="university-vision" class="bg-surface py-20 sm:py-28 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center reveal max-w-3xl mx-auto">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure text-accent text-[12px] font-bold uppercase tracking-[0.08em] border border-hairline">
+            CTU MOALBOAL
+          </span>
+          <h2 class="mt-5 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.12] tracking-[-0.025em]">
+            University Vision, Mission, &amp; Goals
+          </h2>
+        </div>
+
+        <div class="university-gallery reveal mt-12 sm:mt-14">
+          <figure class="university-image-slot">
+            <img src="../PIC 1.png" alt="Cebu Technological University vision" width="724" height="1024" loading="lazy" />
+          </figure>
+          <figure class="university-image-slot">
+            <img src="../PIC 2.png" alt="Cebu Technological University goals" width="724" height="1024" loading="lazy" />
+          </figure>
+          <figure class="university-image-slot">
+            <img src="../PIC 3.png" alt="Cebu Technological University outcomes" width="724" height="1024" loading="lazy" />
+          </figure>
+          <figure class="university-image-slot">
+            <img src="../PIC 4.png" alt="Cebu Technological University core values" width="724" height="1024" loading="lazy" />
+          </figure>
+          <figure class="university-image-slot">
+            <img src="../PIC 5.png" alt="Cebu Technological University quality policy" width="724" height="1024" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. COUNCIL AT A GLANCE (animated counter)                             -->
+    <!-- ===================================================================== -->
+    <section id="our-impact" class="relative bg-pure pt-12 sm:pt-16 pb-0 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center reveal">
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-surface text-ink text-[12px] font-semibold">
+          Council At A Glance
+        </span>
+
+        <h2 class="mt-5 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3rem] leading-[1.12] tracking-[-0.025em] max-w-2xl mx-auto">
+          Five Departments,<br class="hidden sm:inline" /> One Student Body
+        </h2>
+
+        <div class="mt-10 sm:mt-14 min-h-[145px] sm:min-h-[190px] flex flex-col items-center justify-center">
+          <div
+            id="impact-counter-value"
+            aria-live="polite"
+            class="font-display font-extrabold text-ink tracking-[-0.04em] leading-none text-[3.3rem] sm:text-[5.5rem] md:text-[6.8rem] lg:text-[7.6rem] tabular-nums"
+          >
+            1,200
+          </div>
+          <p id="impact-counter-label" class="mt-4 sm:mt-5 text-base sm:text-lg font-bold text-ink">
+            Students Represented
+          </p>
+        </div>
+
+        <div class="mt-8 sm:mt-10 inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-surface border border-hairline">
+          <button type="button" data-metric-idx="0" class="impact-tab px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 bg-accent text-ink cursor-pointer">Students</button>
+          <button type="button" data-metric-idx="1" class="impact-tab px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 text-muted hover:text-ink cursor-pointer">Events Organized</button>
+          <button type="button" data-metric-idx="2" class="impact-tab px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 text-muted hover:text-ink cursor-pointer">Departments</button>
+          <button
+            type="button"
+            id="impact-autoplay-btn"
+            aria-label="Toggle auto-cycle metrics"
+            title="Auto-cycle metrics"
+            class="w-8 h-8 rounded-full bg-pure border border-hairline text-ink flex items-center justify-center hover:bg-accent hover:border-accent transition-colors cursor-pointer"
+          >
+            <svg id="impact-icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <svg id="impact-icon-play" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-14 sm:mt-20 w-full leading-none overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 sm:h-20 lg:h-28" preserveAspectRatio="none">
+          <path d="M0 120C420 0 1020 0 1440 120H0Z" fill="var(--bg-secondary)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. DEPARTMENT HUB                                                     -->
+    <!-- ===================================================================== -->
+    <section id="departments" class="bg-surface pt-6 sm:pt-10 pb-20 sm:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center reveal max-w-2xl mx-auto">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure text-ink text-[12px] font-semibold border border-hairline">
+            Departments
+          </span>
+          <h2 class="mt-5 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3rem] leading-[1.12] tracking-[-0.025em]">
+            Find Your Department
+          </h2>
+          <p class="mt-4 text-[15px] leading-[1.65] text-muted">
+            Pick a department to see what it focuses on, the activities it runs, and how to join.
+          </p>
+        </div>
+
+        <div class="reveal mt-10 max-w-[980px] mx-auto bg-pure rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-editorial border border-hairline">
+          <!-- Department tabs (rendered by JS) -->
+          <div id="dept-tabs" role="tablist" aria-label="BIT Departments" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+
+          <!-- Department details (rendered by JS) -->
+          <div id="dept-detail" class="mt-9"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. COUNCIL PROGRAMS CAROUSEL                                          -->
+    <!-- ===================================================================== -->
+    <section id="programs-section" class="relative pt-14 sm:pt-20 pb-20 sm:pb-28 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 flex flex-col" aria-hidden="true">
+        <div class="h-[62%] bg-surface"></div>
+        <div class="h-[38%] bg-pure"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center reveal">
+        <h2 class="font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.12] tracking-[-0.025em] max-w-2xl mx-auto">
+          Programs Built For<br />Every BIT Student
+        </h2>
+
+        <div class="mt-6 flex justify-center">
+          <button
+            type="button"
+            onclick="openAllProgramsModal()"
+            class="group inline-flex items-center gap-3 text-[12px] font-bold tracking-[0.08em] uppercase text-ink cursor-pointer"
+          >
+            <span>SEE ALL PROGRAMS</span>
+            <span class="circle-arrow-btn w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-12 sm:mt-14 max-w-[1440px] mx-auto px-4 sm:px-6">
+        <div id="programs-carousel-track" class="flex items-center justify-center gap-4 sm:gap-6 lg:gap-7 transition-all duration-300"></div>
+
+        <div class="mt-9 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="program-prev-btn"
+            aria-label="Previous Program"
+            class="w-11 h-11 rounded-full bg-surface border border-hairline text-ink hover:bg-accent hover:border-accent flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+          </button>
+
+          <div id="program-dots" class="flex items-center gap-2"></div>
+
+          <button
+            type="button"
+            id="program-next-btn"
+            aria-label="Next Program"
+            class="w-11 h-11 rounded-full bg-accent text-ink hover:bg-accent/85 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6b. FEATURED MERCHANDISE                                              -->
+    <!-- ===================================================================== -->
+    <section id="merch" class="bg-surface py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center reveal max-w-2xl mx-auto">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure text-ink text-[12px] font-semibold border border-hairline">
+            Featured Merchandise
+          </span>
+          <h2 class="mt-5 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3rem] leading-[1.12] tracking-[-0.025em]">
+            Official BIT Departmental Shirts
+          </h2>
+          <p class="mt-4 text-[15px] leading-[1.65] text-muted">
+            Wear your department with pride. One polo per major, all at <strong class="text-ink">&#8369;500</strong> each.
+          </p>
+        </div>
+
+        <!-- Mobile: swipe row · Tablet/Desktop: centered grid (rendered by JS) -->
+        <div
+          id="merch-grid"
+          class="reveal mt-12 sm:mt-14 flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:flex-wrap md:justify-center md:gap-6"
+        ></div>
+
+        <p class="mt-3 md:hidden text-center text-[11px] font-semibold tracking-[0.08em] uppercase text-subtle">Swipe to see all 5 shirts &rarr;</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. STUDENT VOICE (concern / suggestion form)                          -->
+    <!-- ===================================================================== -->
+    <section id="voice" class="bg-pure py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal">
+        <div class="relative rounded-[32px] overflow-hidden min-h-[640px] sm:min-h-[700px] flex flex-col justify-between p-6 sm:p-12 lg:p-16">
+          <div
+            class="absolute inset-0"
+            aria-hidden="true"
+            style="background-image: linear-gradient(rgba(34, 34, 34, 0.62), rgba(34, 34, 34, 0.62)), url('bg.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+          ></div>
+
+          <div class="relative z-10 text-center max-w-2xl mx-auto pt-2">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 text-pure text-[12px] font-semibold">
+              Student Voice
+            </span>
+            <h2 class="mt-4 font-display font-extrabold text-pure text-3xl sm:text-4xl lg:text-[2.9rem] leading-[1.12] tracking-[-0.025em]">
+              Your Ideas And Concerns<br />Go Straight To The Council
+            </h2>
+          </div>
+
+          <form id="voice-form" action="https://formspree.io/f/meagkddl" method="POST" enctype="multipart/form-data" class="relative z-10 mt-10 max-w-md w-full space-y-4">
+            <h3 class="font-display font-bold text-lg text-pure">What&rsquo;s on your mind?</h3>
+            <input type="hidden" name="_subject" value="BITSCO Student Voice Submission" />
+            <input type="hidden" id="voice-category-value" name="category" value="Academics" />
+
+            <!-- Department -->
+            <div>
+              <label for="voice-dept" class="block text-[11px] font-medium text-pure/75 mb-1.5">Department</label>
+              <div class="relative">
+                <select
+                  id="voice-dept"
+                  name="department"
+                  class="w-full h-12 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 px-5 pr-10 text-sm font-medium text-pure appearance-none focus:outline-none focus:border-pure/60 cursor-pointer"
+                ></select>
+                <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-pure" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Type -->
+            <div>
+              <label for="voice-type" class="block text-[11px] font-medium text-pure/75 mb-1.5">I want to send a</label>
+              <div class="relative">
+                <select
+                  id="voice-type"
+                  name="type"
+                  class="w-full h-12 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 px-5 pr-10 text-sm font-medium text-pure appearance-none focus:outline-none focus:border-pure/60 cursor-pointer"
+                >
+                  <option value="Concern" class="bg-ink text-pure">Concern</option>
+                  <option value="Suggestion" class="bg-ink text-pure">Suggestion</option>
+                  <option value="Request" class="bg-ink text-pure">Request</option>
+                  <option value="Event Idea" class="bg-ink text-pure">Event Idea</option>
+                </select>
+                <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-pure" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="voice-message" class="block text-[11px] font-medium text-pure/75 mb-1.5">Your message</label>
+              <textarea
+                id="voice-message"
+                name="message"
+                rows="3"
+                required
+                placeholder="Tell the council what you'd like us to know…"
+                class="w-full rounded-3xl bg-pure/15 backdrop-blur-md border border-pure/20 px-5 py-3.5 text-sm font-medium text-pure placeholder:text-pure/50 focus:outline-none focus:border-pure/60 resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Category pills -->
+            <div>
+              <span class="block text-[11px] font-medium text-pure/75 mb-1.5">Category</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-cat="Academics" class="cat-pill h-11 rounded-full bg-accent text-ink text-xs font-bold shadow-sm transition-all cursor-pointer">Academics</button>
+                <button type="button" data-cat="Facilities" class="cat-pill h-11 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 text-pure text-xs font-semibold hover:bg-pure/25 transition-all cursor-pointer">Facilities</button>
+                <button type="button" data-cat="Events" class="cat-pill h-11 rounded-full bg-pure/15 backdrop-blur-md border border-pure/20 text-pure text-xs font-semibold hover:bg-pure/25 transition-all cursor-pointer">Events</button>
+              </div>
+            </div>
+
+            <!-- Attached file badge -->
+            <div id="attached-file-badge" class="hidden items-center justify-between px-4 py-2 rounded-full bg-pure/20 backdrop-blur-md text-pure text-xs">
+              <span id="attached-file-name" class="truncate max-w-[260px] font-medium"></span>
+              <button type="button" onclick="clearAttachedFile()" class="ml-2 font-bold hover:underline cursor-pointer">Remove</button>
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <input type="file" id="voice-file-input" name="attachment" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+              <button
+                type="button"
+                onclick="document.getElementById('voice-file-input').click()"
+                class="h-12 px-5 rounded-full bg-pure/15 backdrop-blur-md border border-pure/25 hover:bg-pure/25 text-pure text-[11px] font-bold tracking-[0.07em] uppercase inline-flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <span>ATTACH FILE</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </button>
+
+              <button
+                type="submit"
+                id="voice-submit-button"
+                class="h-12 px-7 rounded-full bg-accent text-ink hover:bg-accent/90 text-[11px] font-extrabold tracking-[0.08em] uppercase inline-flex items-center justify-center transition-all cursor-pointer"
+              >
+                SEND TO COUNCIL
+              </button>
+            </div>
+            <p id="voice-status" class="hidden text-center text-xs text-pure" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. COUNCIL NEWS & EVENTS                                              -->
+    <!-- ===================================================================== -->
+    <section id="updates-section" class="bg-pure py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="text-center reveal">
+          <h2 class="font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-[3rem] leading-[1.12] tracking-[-0.025em]">
+            Council News &amp; Events
+          </h2>
+
+          <div class="mt-5 flex justify-center">
+            <button
+              type="button"
+              id="toggle-all-updates-btn"
+              class="group inline-flex items-center gap-3 text-[12px] font-bold tracking-[0.08em] uppercase text-ink cursor-pointer"
+            >
+              <span id="toggle-all-updates-label">SEE ALL</span>
+              <span class="circle-arrow-btn w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-12 sm:mt-14 overflow-hidden">
+          <div id="updates-track" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-300"></div>
+        </div>
+
+        <div id="updates-pagination-controls" class="mt-10 flex items-center justify-between">
+          <span id="updates-page-indicator" class="text-xs font-semibold text-subtle">Showing 1&ndash;4 of 8 updates</span>
+
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              id="updates-prev-btn"
+              aria-label="Previous Updates"
+              class="w-12 h-12 rounded-full bg-surface text-ink border border-hairline hover:bg-ink hover:text-pure disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="updates-next-btn"
+              aria-label="Next Updates"
+              class="w-12 h-12 rounded-full bg-accent text-ink hover:bg-accent/85 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CAMPUS MOMENTS                                                       -->
+    <!-- ===================================================================== -->
+    <section id="campus-moments" class="py-16 sm:py-20 lg:py-24" aria-labelledby="campus-moments-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+        <div class="reveal">
+          <p class="text-[#e95d2a] text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em]">
+            BITSCO ARCHIVE <span aria-hidden="true">&bull;</span> OPENING OF CLASSES TO PRESENT
+          </p>
+          <h2 id="campus-moments-title" class="mt-4 font-display font-extrabold text-white text-3xl sm:text-4xl lg:text-[3rem] leading-[1.12] tracking-[-0.025em]">
+            Moments Through the Semester
+          </h2>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-white/70">
+            A continuous look back at our council activities, events, and campus life.
+          </p>
+        </div>
+      </div>
+
+      <div id="campus-moments-marquee" class="mt-10 sm:mt-12 campus-moments-rows" aria-label="Campus photo gallery. Hover or focus to pause; select a photo to view it.">
+        <div class="campus-moments-row" data-moments-row data-speed="15" data-dir="normal" aria-label="Campus moments moving left">
+          <div class="campus-moments-track"></div>
+        </div>
+        <div class="campus-moments-row" data-moments-row data-speed="16" data-dir="reverse" aria-label="Campus moments moving right">
+          <div class="campus-moments-track"></div>
+        </div>
+        <div class="campus-moments-row" data-moments-row data-speed="20" data-dir="normal" aria-label="Campus moments moving left">
+          <div class="campus-moments-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. GET INVOLVED CTA                                                   -->
+    <!-- ===================================================================== -->
+    <section id="take-action" class="relative bg-surface py-24 sm:py-32 lg:py-36 overflow-hidden">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <!-- Floating circular photos (desktop) -->
+        <div class="hidden lg:block absolute -top-8 left-12 xl:left-24 w-20 h-20 rounded-full overflow-hidden border-4 border-pure shadow-md animate-float-1">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80" alt="BIT student portrait" onerror="this.onerror=null;this.src='https://placehold.co/160x160/f4f4f6/222222?text=BIT';" class="w-full h-full object-cover mono-photo" />
+        </div>
+        <div class="hidden md:block absolute top-14 -left-4 lg:left-4 w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-pure shadow-md animate-float-2">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=80" alt="Students working together" onerror="this.onerror=null;this.src='https://placehold.co/240x240/f4f4f6/222222?text=Team';" class="w-full h-full object-cover mono-photo" />
+        </div>
+        <div class="hidden md:block absolute -bottom-16 left-8 lg:left-24 w-36 h-36 lg:w-44 lg:h-44 rounded-full overflow-hidden border-4 border-pure shadow-lg animate-float-3">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=400&q=80" alt="Smiling council volunteer" onerror="this.onerror=null;this.src='https://placehold.co/320x320/f4f4f6/222222?text=Lead';" class="w-full h-full object-cover mono-photo" />
+        </div>
+        <div class="hidden md:block absolute -top-14 right-6 lg:right-20 w-36 h-36 lg:w-44 lg:h-44 rounded-full overflow-hidden border-4 border-pure shadow-lg animate-float-2">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Student group meeting" onerror="this.onerror=null;this.src='https://placehold.co/320x320/f4f4f6/222222?text=Meet';" class="w-full h-full object-cover mono-photo" />
+        </div>
+        <div class="hidden md:block absolute top-24 -right-2 lg:right-4 w-24 h-24 lg:w-28 lg:h-28 rounded-full overflow-hidden border-4 border-pure shadow-md animate-float-1">
+          <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=260&q=80" alt="Council team member" onerror="this.onerror=null;this.src='https://placehold.co/220x220/f4f4f6/222222?text=Team';" class="w-full h-full object-cover mono-photo" />
+        </div>
+        <div class="hidden lg:block absolute -bottom-4 right-24 xl:right-36 w-16 h-16 rounded-full overflow-hidden border-4 border-pure shadow-md animate-float-3">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=200&q=80" alt="Hands joined together" onerror="this.onerror=null;this.src='https://placehold.co/160x160/f4f4f6/222222?text=Join';" class="w-full h-full object-cover mono-photo" />
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center reveal">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-pure text-ink text-[11px] font-bold tracking-[0.08em] uppercase border border-hairline">
+            GET INVOLVED
+          </span>
+
+          <h2 class="mt-6 font-display font-extrabold text-ink text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.03em]">
+            Join Us In Building<br />A Stronger BIT
+          </h2>
+
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <button
+              type="button"
+              onclick="openJoin()"
+              class="h-14 px-9 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase hover:bg-accent/90 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+            >
+              JOIN THE COUNCIL
+            </button>
+
+            <button
+              type="button"
+              onclick="openModal('mission-modal')"
+              class="group inline-flex items-center gap-3 text-xs font-bold tracking-[0.08em] uppercase text-ink py-2 cursor-pointer"
+            >
+              <span>LEARN MORE</span>
+              <span class="circle-arrow-btn w-11 h-11 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Mobile avatar row -->
+          <div class="mt-10 flex md:hidden items-center justify-center -space-x-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="Student 1" class="w-12 h-12 rounded-full object-cover border-2 border-pure mono-photo" />
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=160&q=80" alt="Student 2" class="w-14 h-14 rounded-full object-cover border-2 border-pure mono-photo" />
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=160&q=80" alt="Student 3" class="w-12 h-12 rounded-full object-cover border-2 border-pure mono-photo" />
+            <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=160&q=80" alt="Student 4" class="w-14 h-14 rounded-full object-cover border-2 border-pure mono-photo" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 10. FOOTER                                                            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-pure border-t border-hairline pt-14 sm:pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex justify-center">
+        <button
+          type="button"
+          onclick="openJoin()"
+          class="h-12 px-9 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase inline-flex items-center justify-center hover:bg-accent/90 transition-colors cursor-pointer"
+        >
+          JOIN THE COUNCIL
+        </button>
+      </div>
+
+      <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 items-start">
+        <!-- Left: brand + socials -->
+        <div class="flex flex-col justify-between space-y-8">
+          <a href="#hero" class="inline-flex items-center gap-3.5">
+            <img src="../logs/NEW%20LOGO%20BITSCO.png" alt="BIT Student Council logo" class="w-12 h-12 object-contain shrink-0" />
+            <div class="leading-tight">
+              <span class="block font-display font-extrabold text-lg tracking-[0.06em] uppercase text-ink">BIT STUDENT COUNCIL</span>
+              <span class="block text-[10px] font-semibold tracking-[0.08em] uppercase text-subtle">Bachelor of Industrial Technology</span>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-2.5">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1EgyjBePij/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-ink text-pure hover:bg-ink/80 flex items-center justify-center transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+            <a href="mailto:bitscoctumoalboal@gmail.com" aria-label="Email BIT Student Council" class="w-10 h-10 rounded-full bg-ink text-pure hover:bg-ink/80 flex items-center justify-center transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center: Quick links -->
+        <div>
+          <h3 class="text-xs font-semibold text-subtle mb-4">Quick Links</h3>
+          <ul class="space-y-3">
+            <li><a href="#hero" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">HOME</a></li>
+            <li><a href="#departments" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">DEPARTMENTS</a></li>
+            <li><a href="#programs-section" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">PROGRAMS</a></li>
+            <li><a href="#merch" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">MERCH</a></li>
+            <li><a href="#voice" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">STUDENT VOICE</a></li>
+            <li><a href="#updates-section" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">NEWS &amp; EVENTS</a></li>
+            <li><a href="#take-action" class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity">GET INVOLVED</a></li>
+            <li>
+              <a
+                href="https://admission.ctu.edu.ph/application-form"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Enroll now (opens CTU admission form in a new tab)"
+                class="text-xs font-bold tracking-[0.07em] uppercase text-ink hover:opacity-65 transition-opacity inline-flex items-center gap-1.5"
+              >
+                ENROLL NOW <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=100065611444688"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="CTU Moalboal Admissions Office for Undergraduate Studies on Facebook (opens in a new tab)"
+                class="footer-admissions-link text-xs font-bold tracking-[0.07em] uppercase text-ink inline-flex items-center gap-1.5"
+              >
+                ADMISSIONS OFFICE <span class="footer-admissions-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Contact -->
+        <div>
+          <h3 class="text-xs font-semibold text-subtle mb-4">Contact Us</h3>
+          <div class="space-y-4">
+            <a href="mailto:bitscoctumoalboal@gmail.com" class="group flex items-center gap-3.5 text-xs font-bold tracking-[0.07em] uppercase text-ink cursor-pointer">
+              <span class="w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <span>SEND EMAIL</span>
+            </a>
+
+            <a href="https://www.facebook.com/share/1EgyjBePij/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3.5 text-xs font-bold tracking-[0.07em] uppercase text-ink cursor-pointer">
+              <span class="w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6H17V4.8c-.7-.1-1.5-.2-2.4-.2-2.4 0-4 1.5-4 4.2V11H8v3h2.6v8h2.9z" />
+                </svg>
+              </span>
+              <span>FACEBOOK PAGE</span>
+            </a>
+
+            <a
+              href="https://admission.ctu.edu.ph/application-form"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Enroll now (opens CTU admission form in a new tab)"
+              class="group flex items-center gap-3.5 text-xs font-bold tracking-[0.07em] uppercase text-ink cursor-pointer"
+            >
+              <span class="w-10 h-10 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h8l4 4v14H6z" />
+                  <path d="M14 3v5h5M9 13h6m-6 4h6" />
+                </svg>
+              </span>
+              <span>ENROLLMENT FORM</span>
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=100065611444688"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CTU Moalboal Admissions Office for Undergraduate Studies on Facebook (opens in a new tab)"
+              class="footer-admissions-link group flex items-center gap-3.5 text-xs font-bold tracking-[0.07em] uppercase text-ink cursor-pointer"
+            >
+              <span class="footer-admissions-icon w-10 h-10 rounded-full border border-hairline bg-pure flex items-center justify-center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6H17V4.8c-.7-.1-1.5-.2-2.4-.2-2.4 0-4 1.5-4 4.2V11H8v3h2.6v8h2.9z" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex flex-col gap-1">
+                <span>ADMISSIONS OFFICE</span>
+                <span class="text-[10px] font-medium tracking-normal normal-case leading-relaxed text-subtle">CTU Moalboal Admissions Office for Undergraduate Studies</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 py-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-subtle">
+        <p>&copy; 2026 BIT Student Council | Bachelor of Industrial Technology</p>
+
+        <div class="flex items-center gap-2 font-medium text-ink">
+          <button type="button" onclick="openModal('legal-modal')" class="hover:underline cursor-pointer">Privacy Policy</button>
+          <span class="text-subtle">|</span>
+          <button type="button" onclick="openModal('legal-modal')" class="hover:underline cursor-pointer">Terms Of Use</button>
+        </div>
+
+        <button
+          type="button"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="group inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.08em] uppercase text-ink cursor-pointer"
+        >
+          <span>BACK TO TOP</span>
+          <span class="w-9 h-9 rounded-full border border-hairline bg-pure group-hover:bg-ink group-hover:text-pure group-hover:border-ink flex items-center justify-center transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5" />
+              <polyline points="5 12 12 5 19 12" />
+            </svg>
+          </span>
+        </button>
+
+        <p class="footer-developed-credit reveal">
+          <span>Developed by:</span>
+          <span class="footer-developed-name">Hon. John Paul Avanceña</span>
+          <span class="footer-developed-separator" aria-hidden="true">·</span>
+          <span class="footer-developed-role">Motion Head</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & TOAST                                                        -->
+  <!-- ===================================================================== -->
+
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="px-5 py-3 rounded-full bg-ink text-pure text-xs font-semibold shadow-xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-pure"></span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- 1. Join the Council -->
+  <div id="join-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-md w-full p-7 sm:p-9 border border-hairline shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">COUNCIL UPDATES</span>
+        <button type="button" onclick="closeModal('join-modal')" aria-label="Close Join Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+
+      <h3 class="mt-4 font-display font-extrabold text-2xl text-ink">No Open Slots Right Now</h3>
+      <p class="mt-1.5 text-sm text-muted">Sorry, we currently don&rsquo;t have any available slots on the BIT Student Council. Have a question, inquiry, or concern? Send us a message instead and an officer will get back to you.</p>
+
+      <button
+        type="button"
+        onclick="closeModal('join-modal'); scrollToElement('#voice-form')"
+        class="mt-6 w-full h-14 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase hover:bg-accent/90 transition-colors cursor-pointer"
+      >
+        SEND A MESSAGE
+      </button>
+    </div>
+  </div>
+
+  <!-- 1b. Shirt order / inquiry -->
+  <div id="order-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-md w-full p-7 sm:p-9 border border-hairline shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">Order Shirt</span>
+        <button type="button" onclick="closeModal('order-modal')" aria-label="Close Order Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+
+      <div class="mt-5 flex items-center gap-4">
+        <img id="order-thumb" src="" alt="" class="w-20 h-20 rounded-2xl object-cover border border-hairline bg-surface shrink-0" />
+        <div class="min-w-0">
+          <h3 id="order-title" class="font-display font-extrabold text-xl text-ink leading-tight"></h3>
+          <p class="mt-1 text-sm text-muted"><span id="order-price" class="font-bold text-ink"></span> each</p>
+        </div>
+      </div>
+
+      <form id="order-form" action="https://formspree.io/f/meagkddl" method="POST" class="mt-6 space-y-3.5">
+        <div class="space-y-1">
+          <input type="text" id="order-name" name="name" data-fs-field required placeholder="Your Full Name"
+            class="w-full h-12 rounded-full bg-surface px-5 text-sm font-medium text-ink placeholder:text-subtle focus:outline-none focus:ring-1 focus:ring-ink" />
+          <span data-fs-error="name" class="text-xs text-red-600"></span>
+        </div>
+        <div class="space-y-1">
+          <input type="text" id="order-contact" name="contact" data-fs-field required placeholder="Email or Mobile Number"
+            class="w-full h-12 rounded-full bg-surface px-5 text-sm font-medium text-ink placeholder:text-subtle focus:outline-none focus:ring-1 focus:ring-ink" />
+          <span data-fs-error="contact" class="text-xs text-red-600"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="space-y-1">
+            <select id="order-size" name="size" data-fs-field aria-label="Size"
+              class="w-full h-12 rounded-full bg-surface px-5 text-sm font-medium text-ink focus:outline-none focus:ring-1 focus:ring-ink">
+              <option>S</option><option>M</option><option selected>L</option><option>XL</option><option>2XL</option>
+            </select>
+            <span data-fs-error="size" class="text-xs text-red-600"></span>
+          </div>
+          <div class="space-y-1">
+            <input type="number" id="order-qty" name="quantity" data-fs-field min="1" max="20" value="1" aria-label="Quantity"
+              class="w-full h-12 rounded-full bg-surface px-5 text-sm font-medium text-ink focus:outline-none focus:ring-1 focus:ring-ink" />
+            <span data-fs-error="quantity" class="text-xs text-red-600"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-2 pt-1 text-sm">
+          <span class="text-muted">Total</span>
+          <strong id="order-total" class="font-display text-lg text-ink"></strong>
+        </div>
+
+        <p id="order-status" data-fs-error role="alert" class="text-center text-xs text-red-600"></p>
+        <button type="submit" data-fs-submit-btn
+          class="mt-1 w-full h-14 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase hover:bg-accent/90 transition-colors cursor-pointer">
+          SEND ORDER REQUEST
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Mission / About -->
+  <div id="mission-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-lg w-full p-7 sm:p-9 border border-hairline shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">Our Mission</span>
+        <button type="button" onclick="closeModal('mission-modal')" aria-label="Close Mission Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+      <h3 class="mt-4 font-display font-extrabold text-2xl text-ink">Student-Led, Skills-Driven</h3>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        The BIT Student Council is the official student body of the Bachelor of Industrial Technology program. We represent students across Automotive, Computer, Welding &amp; Fabrication, Electrical and Drafting &mdash; speaking up for their concerns, organizing programs and events, and building a community that celebrates technical skill.
+      </p>
+      <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-2xl bg-surface">
+          <div class="font-display font-extrabold text-lg text-ink">5</div>
+          <div class="text-[11px] text-subtle mt-0.5">Departments</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface">
+          <div class="font-display font-extrabold text-lg text-ink">1</div>
+          <div class="text-[11px] text-subtle mt-0.5">United Council</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-surface">
+          <div class="font-display font-extrabold text-lg text-ink">100%</div>
+          <div class="text-[11px] text-subtle mt-0.5">Student-Led</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeModal('mission-modal'); openJoin();"
+        class="mt-7 w-full h-12 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase hover:bg-accent/90 transition-colors cursor-pointer"
+      >
+        JOIN THE COUNCIL
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Shared reader modal (news, programs, confirmations) -->
+  <div id="reader-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-xl w-full p-7 sm:p-9 border border-hairline shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span id="reader-badge" class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">Update</span>
+        <button type="button" onclick="closeModal('reader-modal')" aria-label="Close Reader Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+      <h3 id="reader-title" class="mt-4 font-display font-extrabold text-2xl text-ink leading-tight"></h3>
+      <div id="reader-body" class="mt-4 text-sm leading-relaxed text-muted space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="athlete-lightbox" class="athlete-lightbox modal-backdrop fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="athlete-lightbox-count" inert>
+    <div class="athlete-lightbox-panel">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <p id="athlete-lightbox-count" class="font-display font-bold text-sm sm:text-base text-white" aria-live="polite">1 / 24</p>
+        <button type="button" id="athlete-lightbox-close" onclick="closeModal('athlete-lightbox')" aria-label="Close athlete photo preview" class="w-10 h-10 shrink-0 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors">&times;</button>
+      </div>
+      <div class="athlete-lightbox-image-wrap">
+        <img id="athlete-lightbox-image" src="" alt="" />
+      </div>
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <button type="button" id="athlete-lightbox-prev" aria-label="Previous athlete photo" class="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.12em] font-bold text-[#e95d2a]">CTU–Moalboal BIT Student-Athletes</p>
+        <button type="button" id="athlete-lightbox-next" aria-label="Next athlete photo" class="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="campus-lightbox" class="campus-lightbox modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="campus-lightbox-count" inert>
+    <div class="modal-panel campus-lightbox-panel p-4 sm:p-6 lg:p-8">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <p id="campus-lightbox-count" class="font-display font-bold text-sm sm:text-base text-white" aria-live="polite">Moment #1 of 69</p>
+        <button type="button" onclick="closeModal('campus-lightbox')" aria-label="Close campus photo preview" class="w-10 h-10 shrink-0 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors">&times;</button>
+      </div>
+      <div class="campus-lightbox-image-wrap">
+        <img id="campus-lightbox-image" src="" alt="" />
+      </div>
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <button type="button" id="campus-lightbox-prev" aria-label="Previous campus moment" class="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.12em] font-bold text-[#e95d2a]">BITSCO Campus Archive</p>
+        <button type="button" id="campus-lightbox-next" aria-label="Next campus moment" class="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-[#e95d2a] hover:text-[#222222] hover:border-[#e95d2a] transition-colors flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Contact -->
+  <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-md w-full p-7 sm:p-9 border border-hairline shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">Council Office</span>
+        <button type="button" onclick="closeModal('contact-modal')" aria-label="Close Contact Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+      <h3 class="mt-4 font-display font-extrabold text-2xl text-ink">Reach The BIT Student Council</h3>
+      <p id="contact-subtitle" class="mt-2 text-sm text-muted">Questions, partnerships or department concerns &mdash; our officers will get back to you.</p>
+
+      <div class="mt-6 space-y-3">
+        <div class="p-4 rounded-2xl bg-surface flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-subtle uppercase">Council Email</div>
+            <a href="mailto:bitscoctumoalboal@gmail.com" class="font-display font-bold text-base text-ink mt-0.5 truncate">bitscoctumoalboal@gmail.com</a>
+          </div>
+          <button type="button" onclick="copyText('bitscoctumoalboal@gmail.com', 'Email address copied')" class="px-4 py-2 rounded-full bg-accent text-ink text-[11px] font-bold uppercase cursor-pointer">Copy</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-surface flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-subtle uppercase">Facebook Page</div>
+            <a href="https://www.facebook.com/share/1EgyjBePij/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-base text-ink mt-0.5 truncate">facebook.com/share/1EgyjBePij/</a>
+          </div>
+          <button type="button" onclick="copyText('https://www.facebook.com/share/1EgyjBePij/', 'Facebook page link copied')" class="px-4 py-2 rounded-full bg-accent text-ink text-[11px] font-bold uppercase cursor-pointer">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Legal -->
+  <div id="legal-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-panel bg-pure rounded-[32px] max-w-lg w-full p-7 sm:p-9 border border-hairline shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1 rounded-full bg-surface text-ink text-[11px] font-bold uppercase tracking-[0.06em]">Privacy &amp; Terms</span>
+        <button type="button" onclick="closeModal('legal-modal')" aria-label="Close Legal Modal" class="w-8 h-8 rounded-full bg-surface text-ink flex items-center justify-center hover:bg-ink hover:text-pure transition-colors cursor-pointer">&times;</button>
+      </div>
+      <h3 class="mt-4 font-display font-extrabold text-xl text-ink">Privacy Policy &amp; Terms Of Use</h3>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Information you send through this site &mdash; concerns, suggestions and membership applications &mdash; is used only by BIT Student Council officers to respond to you and to improve council programs. Please keep submissions respectful and truthful. Concerns may be shared with the relevant department or school office when action is needed.
+      </p>
+      <button type="button" onclick="closeModal('legal-modal')" class="mt-6 w-full h-12 rounded-full bg-accent text-ink text-xs font-bold tracking-[0.08em] uppercase cursor-pointer">
+        CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT                                                            -->
+  <!-- ===================================================================== -->
+  
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
